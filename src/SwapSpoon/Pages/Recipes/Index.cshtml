@@ -1,0 +1,20 @@
+@page
+@model SwapSpoon.Pages.Recipes.IndexModel
+@{ ViewData["Title"] = "Recipes"; }
+
+<h1>Recipes</h1>
+<p><a asp-page="Create">Add a recipe</a></p>
+
+@if (!Model.Recipes.Any())
+{
+    <p>No recipes yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var recipe in Model.Recipes)
+        {
+            <li>@recipe.Title</li>
+        }
+    </ul>
+}

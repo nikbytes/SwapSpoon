@@ -1,0 +1,27 @@
+@page
+@model SwapSpoon.Pages.Recipes.CreateModel
+@{ ViewData["Title"] = "New recipe"; }
+
+<h1>New recipe</h1>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="Recipe.Title"></label>
+        <input asp-for="Recipe.Title" />
+        <span asp-validation-for="Recipe.Title"></span>
+    </div>
+
+    <div>
+        <label asp-for="Recipe.Instructions"></label>
+        <textarea asp-for="Recipe.Instructions" rows="8"></textarea>
+        <span asp-validation-for="Recipe.Instructions"></span>
+    </div>
+
+    <button type="submit">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
